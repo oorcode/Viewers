@@ -20,12 +20,12 @@
     "README.md"
   ],
   "scripts": {
-    "dev": "cross-env NODE_ENV=development webpack --config .webpack/webpack.dev.js --watch --debug --output-pathinfo",
-    "dev:dicom-pdf": "yarn run dev",
-    "build": "cross-env NODE_ENV=production webpack --config .webpack/webpack.prod.js",
-    "build:package": "yarn run build",
+    "dev": "node init && cross-env NODE_ENV=development webpack --config .webpack/webpack.dev.js --watch --debug --output-pathinfo",
+    "dev:dicom-pdf": "node init && yarn run dev",
+    "build": "node init && cross-env NODE_ENV=production webpack --config .webpack/webpack.prod.js",
+    "build:package": "node init && yarn run build",
     "prepublishOnly": "yarn run build",
-    "start": "yarn run dev"
+    "start": "node init && yarn run dev"
   },
   "peerDependencies": {
     "@ohif/core": "^0.50.0",

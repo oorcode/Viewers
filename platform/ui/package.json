@@ -20,11 +20,11 @@
     "README.md"
   ],
   "scripts": {
-    "dev": "docz dev",
-    "dev:ui": "yarn run dev",
+    "dev": "node init && docz dev",
+    "dev:ui": "node init && yarn run dev",
     "docs": "docz build",
-    "build": "cross-env NODE_ENV=production webpack --config .webpack/webpack.prod.js",
-    "build:package": "yarn run build",
+    "build": "node init && cross-env NODE_ENV=production webpack --config .webpack/webpack.prod.js",
+    "build:package": "node init && yarn run build",
     "prepublishOnly": "yarn run build",
     "test:unit": "jest --watchAll",
     "test:unit:ci": "jest --ci --runInBand --collectCoverage --passWithNoTests"
